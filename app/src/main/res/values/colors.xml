@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors - Purple Theme -->
+    <color name="primary_purple">#9C27B0</color>
+    <color name="primary_purple_dark">#6A1B9A</color>
+    <color name="primary_purple_light">#BA68C8</color>
+
+    <!-- Dark Colors -->
+    <color name="dark_bg">#0F0F1E</color>
+    <color name="dark_bg_secondary">#1A1A2E</color>
+    <color name="dark_card">#2D2D44</color>
+    <color name="dark_surface">#16213E</color>
+
+    <!-- Text Colors -->
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_light">#E0E0E0</color>
+    <color name="text_secondary">#A0A0A0</color>
+    <color name="text_hint">#707070</color>
+
+    <!-- Accent Colors -->
+    <color name="accent_cyan">#00BCD4</color>
+    <color name="accent_pink">#FF1493</color>
+    <color name="accent_lime">#76FF03</color>
+    <color name="accent_yellow">#FFD600</color>
+
+    <!-- Status Colors -->
+    <color name="success_green">#4CAF50</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="error_red">#F44336</color>
+
+    <!-- Transparent -->
+    <color name="transparent">#00000000</color>
+    <color name="black_transparent">#80000000</color>
+    <color name="purple_transparent">#809C27B0</color>
+</resources>

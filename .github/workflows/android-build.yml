@@ -1,0 +1,232 @@
+name: 🚀 Android Build & Release - Hadez Academy
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      
+  pull_request:
+    branches:
+      - main
+      - develop
+      
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build Type (debug/release)'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+          - both
+
+env:
+  JAVA_VERSION: '17'
+  ANDROID_SDK_VERSION: '34'
+  GRADLE_CACHE: true
+
+jobs:
+  build:
+    name: Build Hadez Academy APK
+    runs-on: ubuntu-latest
+    
+    steps:
+      # Step 1: Checkout Repository
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+        
+      # Step 2: Setup Java/JDK
+      - name: ☕ Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          cache: gradle
+          
+      # Step 3: Setup Android SDK
+      - name: 🤖 Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: ${{ env.ANDROID_SDK_VERSION }}
+          ndk-version: '25.1.8937393'
+        
+      # Step 4: Make Gradle Wrapper Executable
+      - name: 🔧 Make Gradle Wrapper Executable
+        run: chmod +x ./gradlew
+        
+      # Step 5: Build Debug APK
+      - name: 🔨 Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace --info
+        
+      # Step 6: Build Release APK
+      - name: 📦 Build Release APK (Unsigned)
+        run: ./gradlew assembleRelease --stacktrace --info
+        
+      # Step 7: Upload Debug APK as Artifact
+      - name: ⬆️ Upload Debug APK
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hadez-academy-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: warn
+          
+      # Step 8: Upload Release APK as Artifact
+      - name: ⬆️ Upload Release APK
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hadez-academy-release-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 30
+          
+      - name: Get APK Info
+        id: apk_info
+        run: |
+          DEBUG_APK="app/build/outputs/apk/debug/app-debug.apk"
+          RELEASE_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          
+          if [ -f "$DEBUG_APK" ]; then
+            DEBUG_SIZE=$(du -h "$DEBUG_APK" | cut -f1)
+            echo "debug_size=$DEBUG_SIZE" >> $GITHUB_OUTPUT
+          fi
+          
+          if [ -f "$RELEASE_APK" ]; then
+            RELEASE_SIZE=$(du -h "$RELEASE_APK" | cut -f1)
+            echo "release_size=$RELEASE_SIZE" >> $GITHUB_OUTPUT
+          fi
+          
+      - name: Create Build Summary
+        run: |
+          echo "# 📱 Hadez Academy Build Success ✅
+          
+          ## Build Information
+          - **Build Date**: $(date)
+          - **Branch**: ${{ github.ref }}
+          - **Commit**: ${{ github.sha }}
+          
+          ## APK Artifacts
+          - Debug APK: **hadez-academy-debug** (${{ steps.apk_info.outputs.debug_size }})
+          - Release APK: **hadez-academy-release-unsigned** (${{ steps.apk_info.outputs.release_size }})
+          
+          ## Download Instructions
+          1. Go to the 'Artifacts' section of this workflow run
+          2. Download **hadez-academy-debug** for testing
+          3. Install on your device or emulator
+          
+          ## Test Credentials
+          - **Admin**: username=admin, password=admin
+          - **Member**: username=member, password=member
+          
+          ## Features
+          - ✅ Splash Screen
+          - ✅ Login & Register
+          - ✅ Dual Role Support (Admin/Member)
+          - ✅ News Management
+          - ✅ Research Management
+          - ✅ Module Management
+          - ✅ Smooth Animations
+          - ✅ Beautiful UI with Purple & Black Theme
+          " > BUILD_SUMMARY.md
+          
+          cat BUILD_SUMMARY.md
+          
+      - name: Comment on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '🎉 **Build Successful!**\n\nThe APK artifacts are ready for download in the Artifacts section.\n\n**Test Accounts:**\n- Admin: `admin`/`admin`\n- Member: `member`/`member`'
+            })
+            
+      # Step 11: Auto Create Release on Main Branch Push
+      - name: 🏷️ Create Release & Upload APK
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: "v${{ github.run_number }}"
+          name: "Release v${{ github.run_number }} - Build ${{ github.run_id }}"
+          draft: false
+          prerelease: false
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release-unsigned.apk
+          body: |
+            # 📱 Hadez Academy APK Release
+            
+            **Build Information:**
+            - Build Date: ${{ github.event.head_commit.timestamp }}
+            - Commit: ${{ github.sha }}
+            - Branch: main
+            - Build Number: ${{ github.run_number }}
+            
+            ## 📥 Download APK
+            
+            - **hadez-academy-debug.apk** - For development & testing
+            - **hadez-academy-release-unsigned.apk** - For production use
+            
+            ## 🧪 Test Credentials
+            
+            ```
+            Admin Account:
+              Username: admin
+              Password: admin
+            
+            Member Account:
+              Username: member
+              Password: member
+            ```
+            
+            ## ✨ Features
+            - ✅ Splash Screen with Auto Navigation
+            - ✅ Dual Role Authentication (Admin/Member)
+            - ✅ Premium Membership Support
+            - ✅ News Management & Display
+            - ✅ Research Analysis with Coins
+            - ✅ Trading Modules (Beginner/Intermediate/Advanced)
+            - ✅ Competition & Questions
+            - ✅ Certificates System
+            - ✅ User Profile & Settings
+            - ✅ Smooth Animations & Transitions
+            - ✅ Material Design 3 UI
+            - ✅ Dark Theme (Purple & Black)
+            
+            ## 📱 Installation
+            
+            ### On Android Device:
+            ```bash
+            adb install hadez-academy-debug.apk
+            ```
+            
+            ### On Android Emulator:
+            ```bash
+            adb install hadez-academy-debug.apk
+            # or drag & drop APK to emulator
+            ```
+            
+            ## 🚀 Next Steps
+            1. Download the APK from release assets
+            2. Install on your device or emulator
+            3. Login with test credentials
+            4. Explore all features
+            5. Report any issues
+            
+            ---
+            **Build Status:** ✅ Success  
+            **APK Ready:** Yes  
+            **Testing:** Recommended  
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

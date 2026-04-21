@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@color/dark_bg">
+
+    <!-- Sidebar -->
+    <LinearLayout
+        android:id="@+id/sidebar"
+        android:layout_width="@dimen/sidebar_width"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/dark_bg_secondary"
+        android:elevation="8dp">
+
+        <!-- App Header in Sidebar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_large"
+            android:background="@drawable/gradient_background">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hadez Academy"
+                android:textSize="@dimen/font_size_xlarge"
+                android:textColor="@color/primary_purple"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Trading Academy"
+                android:textSize="@dimen/font_size_small"
+                android:textColor="@color/accent_cyan"
+                android:layout_marginTop="@dimen/spacing_xsmall" />
+        </LinearLayout>
+
+        <!-- Navigation Items -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_medium">
+
+                <!-- News Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_news"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/news"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:icon="@drawable/ic_news"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                <!-- Research Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_research"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/research"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:icon="@drawable/ic_research"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                <!-- Modules Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_modules"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/modules"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:icon="@drawable/ic_module"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                <!-- Competition Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_competition"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/competition"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                <!-- Questions Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_questions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/questions"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                <!-- Certificates Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_certificates"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/certificates"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/primary_purple_dark"
+                    android:layout_marginVertical="@dimen/spacing_medium" />
+
+                <!-- Settings Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_settings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:icon="@drawable/ic_settings"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                <!-- Profile Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sidebar_profile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile"
+                    android:textSize="@dimen/font_size_medium"
+                    android:textColor="@color/text_white"
+                    android:backgroundTint="@color/primary_purple_dark"
+                    app:cornerRadius="@dimen/corner_radius_medium"
+                    app:icon="@drawable/ic_profile"
+                    app:iconTint="@color/text_white"
+                    android:gravity="start|center_vertical"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Logout Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_logout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/spacing_medium"
+            android:text="@string/logout"
+            android:textSize="@dimen/font_size_medium"
+            android:textColor="@color/error_red"
+            android:backgroundTint="@color/dark_card"
+            app:cornerRadius="@dimen/corner_radius_medium"
+            app:strokeColor="@color/error_red"
+            app:strokeWidth="1dp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+    </LinearLayout>
+
+    <!-- Content Area -->
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/gradient_background" />
+
+</LinearLayout>

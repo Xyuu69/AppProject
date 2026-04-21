@@ -1,0 +1,327 @@
+# Hadez Academy Android Build Configuration - YAML Format
+# File referensi untuk konfigurasi build
+
+---
+
+# 🏗️ PROJECT METADATA
+project:
+  name: "Hadez Academy"
+  description: "Professional Android App for Crypto/Forex Trading Education"
+  version: "1.0.0"
+  package_name: "com.hadezacademy"
+  minimum_sdk: 24
+  target_sdk: 34
+  compile_sdk: 34
+
+---
+
+# ☕ JAVA & KOTLIN CONFIGURATION
+language:
+  java_version: "17"
+  kotlin_version: "1.9.0"
+  kotlin_stdlib: "kotlin-stdlib"
+
+---
+
+# 📦 GRADLE CONFIGURATION
+gradle:
+  version: "8.1.0"
+  wrapper_version: "8.1.0"
+  android_plugin: "8.1.0"
+  
+build_features:
+  cache: true
+  parallel_build: true
+  incremental_build: true
+
+---
+
+# 🤖 ANDROID SDK CONFIGURATION
+android_sdk:
+  version: "34"
+  ndk_version: "25.1.8937393"
+  build_tools: "34.0.0"
+  
+api_levels:
+  minimum: 24  # Android 7.0 (Nougat)
+  target: 34   # Android 14 (latest)
+  compile: 34
+
+---
+
+# 📚 DEPENDENCIES
+dependencies:
+  # Core Android
+  androidx:
+    core_ktx: "1.12.0"
+    app_compat: "1.6.1"
+    fragment_ktx: "1.6.2"
+    lifecycle: "2.6.2"
+    navigation: "2.7.5"
+    constraint_layout: "2.1.4"
+    
+  # Material Design
+  material:
+    components: "1.10.0"
+    
+  # Networking & Serialization
+  serialization:
+    gson: "2.10.1"
+    
+  # Security
+  security:
+    crypto: "1.1.0-alpha06"
+
+---
+
+# 🔨 BUILD TYPES
+build_types:
+  debug:
+    debuggable: true
+    minify_enabled: false
+    shrink_resources: false
+    proguard_rules: "proguard-rules.pro"
+    
+    output:
+      format: "apk"
+      name: "app-debug.apk"
+      path: "app/build/outputs/apk/debug/"
+    
+    signing:
+      debug_keystore: true
+      store_password: "android"
+      key_password: "android"
+    
+  release:
+    debuggable: false
+    minify_enabled: true
+    shrink_resources: true
+    proguard_rules: "proguard-rules.pro"
+    
+    output:
+      format: "apk"
+      name: "app-release-unsigned.apk"
+      path: "app/build/outputs/apk/release/"
+    
+    signing:
+      unsigned: true
+      # Untuk sign, use keytool atau Android Studio
+
+---
+
+# 🎨 ANDROID BUILD FLAVORS (Optional)
+flavors:
+  production:
+    dimension: "environment"
+    app_id_suffix: ".prod"
+    version_name_suffix: "-prod"
+    
+  staging:
+    dimension: "environment"
+    app_id_suffix: ".staging"
+    version_name_suffix: "-staging"
+
+---
+
+# 📱 MANIFEST PERMISSIONS
+permissions:
+  network:
+    - "INTERNET"
+    - "ACCESS_NETWORK_STATE"
+  
+  device:
+    - "ACCESS_FINE_LOCATION"
+    - "CAMERA"
+
+---
+
+# 📐 COMPILE OPTIONS
+compile_options:
+  source_compatibility: "VERSION_17"
+  target_compatibility: "VERSION_17"
+
+kotlin_options:
+  jvm_target: "17"
+
+---
+
+# 📂 SOURCE SETS
+source_sets:
+  main:
+    manifest: "src/main/AndroidManifest.xml"
+    java: "src/main/java"
+    res: "src/main/res"
+    
+  debug:
+    java: "src/debug/java"
+    
+  release:
+    java: "src/release/java"
+
+---
+
+# 🎯 BUILD OUTPUTS
+outputs:
+  apk:
+    debug: "app/build/outputs/apk/debug/app-debug.apk"
+    release: "app/build/outputs/apk/release/app-release-unsigned.apk"
+  
+  intermediate:
+    classes: "app/build/intermediates/classes/"
+    res: "app/build/intermediates/res/"
+
+---
+
+# 🔍 LINT OPTIONS
+lint:
+  abort_on_error: false
+  warning_level: "normal"
+  
+  disable:
+    - "MissingTranslation"
+    - "ExtraTranslation"
+
+---
+
+# 🎯 OPTIMIZATION OPTIONS
+optimization:
+  minify:
+    enabled: true
+    rules_file: "proguard-rules.pro"
+  
+  shrink_resources:
+    enabled: true
+  
+  obfuscation:
+    enabled: true
+
+---
+
+# 📊 BUILD PERFORMANCE
+performance:
+  gradle_cache: true
+  build_cache: true
+  parallel_gradle: true
+  parallel_tasks: true
+  
+  gradle_jvm_args: "-Xmx2048m"
+  daemon: true
+
+---
+
+# 🌐 REPOSITORIES
+repositories:
+  - "google()"
+  - "mavenCentral()"
+  - "jcenter() [deprecated]"
+  - "maven { url 'https://dl.bintray.com/kotlin/kotlin-eap' }"
+
+---
+
+# 📋 FILE PATHS
+paths:
+  gradle_scripts: "gradle/"
+  source: "app/src/"
+  resources: "app/src/main/res/"
+  layout: "app/src/main/res/layout/"
+  drawable: "app/src/main/res/drawable/"
+  values: "app/src/main/res/values/"
+  build: "app/build/"
+
+---
+
+# 🔐 SIGNING CONFIGURATION
+signing:
+  debug:
+    store_file: "~/.android/debug.keystore"
+    store_password: "android"
+    key_alias: "androiddebugkey"
+    key_password: "android"
+  
+  release:
+    # Manual signing required
+    # Use: jarsigner -keystore keystore.jks app-release-unsigned.apk
+
+---
+
+# 📤 GITHUB ACTIONS INTEGRATION
+github_actions:
+  trigger_events:
+    - "push"
+    - "pull_request"
+    - "workflow_dispatch"
+  
+  trigger_branches:
+    - "main"
+    - "develop"
+  
+  runner: "ubuntu-latest"
+  
+  artifacts:
+    retention_days: 30
+    compression: "zip"
+
+---
+
+# ✅ BUILD CHECKLIST
+checklist:
+  - name: "Java 17 installed"
+    status: "required"
+  
+  - name: "Android SDK 34 installed"
+    status: "required"
+  
+  - name: "Gradle wrapper chmod +x"
+    status: "required"
+  
+  - name: "build.gradle.kts valid"
+    status: "required"
+  
+  - name: "AndroidManifest.xml valid"
+    status: "required"
+  
+  - name: "All resources compiled"
+    status: "required"
+
+---
+
+# 📈 BUILD STATISTICS
+statistics:
+  first_build_time: "5-10 minutes"
+  subsequent_builds: "2-3 minutes"
+  apk_size_debug: "~45-50 MB"
+  apk_size_release: "~30-35 MB"
+  method_count: "~50000"
+  file_count: "~8000"
+
+---
+
+# 🚀 QUICK BUILD COMMANDS
+commands:
+  # Local development
+  debug_build: "./gradlew assembleDebug"
+  release_build: "./gradlew assembleRelease"
+  run_app: "./gradlew installDebug"
+  
+  # Testing
+  unit_test: "./gradlew test"
+  android_test: "./gradlew connectedAndroidTest"
+  lint: "./gradlew lint"
+  
+  # Cleaning
+  clean: "./gradlew clean"
+  clean_build_cache: "./gradlew cleanBuildCache"
+
+---
+
+# 📝 NOTES
+notes: |
+  1. Debug APK: Untuk development, debuggable, unsigned
+  2. Release APK: Untuk production, unsigned, minified
+  3. Signing: Manual dengan jarsigner atau Android Studio
+  4. GitHub Actions: Otomatis build & upload artifacts
+  5. Cache: Gradle cache enabled untuk faster builds
+  6. Min SDK: 24 (Android 7.0)
+  7. Target SDK: 34 (Android 14)
+
+---

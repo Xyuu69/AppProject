@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Theme -->
+    <style name="Theme.HadezAcademy" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/primary_purple</item>
+        <item name="colorPrimaryVariant">@color/primary_purple_dark</item>
+        <item name="colorSecondary">@color/accent_cyan</item>
+        <item name="colorSecondaryVariant">@color/accent_pink</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="colorSurface">@color/dark_card</item>
+        <item name="colorError">@color/error_red</item>
+        <item name="colorOnPrimary">@color/text_white</item>
+        <item name="colorOnSecondary">@color/text_white</item>
+        <item name="colorOnBackground">@color/text_white</item>
+        <item name="colorOnSurface">@color/text_white</item>
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Fullscreen Theme -->
+    <style name="Theme.HadezAcademy.Fullscreen" parent="Theme.HadezAcademy">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Button Styles -->
+    <style name="ButtonPrimary" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:textSize">@dimen/font_size_large</item>
+        <item name="android:padding">@dimen/spacing_medium</item>
+        <item name="cornerRadius">@dimen/corner_radius_large</item>
+        <item name="backgroundTint">@color/primary_purple</item>
+    </style>
+
+    <!-- Text View Styles -->
+    <style name="TextViewLarge" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textSize">@dimen/font_size_large</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextViewMedium" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textSize">@dimen/font_size_medium</item>
+        <item name="android:textColor">@color/text_light</item>
+    </style>
+
+    <style name="TextViewSmall" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textSize">@dimen/font_size_small</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Edit Text Styles -->
+    <style name="EditTextStyle" parent="Widget.MaterialComponents.TextInputEditText">
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:background">@drawable/edit_text_background</item>
+        <item name="android:padding">@dimen/spacing_medium</item>
+    </style>
+</resources>
